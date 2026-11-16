@@ -1,5 +1,17 @@
 # 更新日志
 
+## 0.3.1 - 2026-11-16
+
+### 中文
+
+- 修复工程源码与依赖 JAR 存在相同全限定类名时，JAR 中旧类优先被扫描的问题。
+- 现在优先扫描工程源码中的 Controller，因此可以识别源码中新增的接口映射，例如新增加的导出接口。
+
+### English
+
+- Fixed an issue where a Controller class from a dependency JAR could be scanned before an identically qualified class in the project source.
+- The scanner now prefers project source Controllers, so newly added endpoint mappings, such as export endpoints, are detected correctly.
+
 ## 0.3.0 - 2026-08-20
 
 - 将插件最低兼容版本调整为 IntelliJ IDEA 2024.1+。

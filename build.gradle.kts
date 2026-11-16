@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "me.nibo"
-version = "0.3.0"
+version = "0.3.1"
 
 repositories {
     mavenCentral()
@@ -46,11 +46,17 @@ intellijPlatform {
             <p>The scanner runs locally inside the IDE. It does not upload source code, collect telemetry, or contact external services.</p>
         """.trimIndent()
         changeNotes = """
-            Expand IntelliJ IDEA compatibility.
+            <p><b>English</b></p>
+            Fix duplicate Controller class scanning.
             <ul>
-                <li>Lower the minimum supported IntelliJ IDEA version to 2024.1.</li>
-                <li>Build the plugin against the 2024.1 platform baseline.</li>
-                <li>Use a Java 17 bytecode baseline for compatibility with IntelliJ IDEA 2024.1.</li>
+                <li>Prefer project source classes when the same fully qualified class is also present in a dependency JAR.</li>
+                <li>Detect newly added Controller mappings from the project source instead of stale mappings from the duplicate JAR class.</li>
+            </ul>
+            <p><b>中文</b></p>
+            修复重复 Controller 类的扫描问题。
+            <ul>
+                <li>当工程源码与依赖 JAR 中存在相同全限定类名时，优先使用工程源码。</li>
+                <li>正确识别工程源码中新增加的接口映射，避免被 JAR 中同名旧类的映射遮蔽。</li>
             </ul>
         """.trimIndent()
 
