@@ -16,16 +16,29 @@ final class SpringEndpointScanner {
 
     static List<Endpoint> scan(Project project, ProgressIndicator indicator, boolean includeFeignClients) {
         List<Endpoint> endpoints = new ArrayList<>();
-        Set<String> seenClasses = new HashSet<>();
         ProjectFileIndex fileIndex = ProjectFileIndex.getInstance(project);
+        List<SourceFirstClassSelector.Candidate<PsiClass>> classCandidates = new ArrayList<>();
 
         AllClassesSearch.search(GlobalSearchScope.allScope(project), project).forEach(psiClass -> {
             indicator.checkCanceled();
             String qName = psiClass.getQualifiedName();
-            if (qName == null || !seenClasses.add(qName)) return true;
+            if (qName != null) {
+                classCandidates.add(new SourceFirstClassSelector.Candidate<>(
+                        qName,
+                        isProjectSource(psiClass, fileIndex),
+                        psiClass
+                ));
+            }
+            return true;
+        });
+
+        for (PsiClass psiClass : SourceFirstClassSelector.select(classCandidates)) {
+            indicator.checkCanceled();
+            String qName = psiClass.getQualifiedName();
+            if (qName == null) continue;
             boolean controller = SpringMappingUtil.isController(psiClass);
             boolean feignClient = SpringMappingUtil.isFeignClient(psiClass);
-            if (!controller && !(includeFeignClients && feignClient)) return true;
+            if (!controller && !(includeFeignClients && feignClient)) continue;
 
             String type = feignClient && !controller ? "FeignClient" : "Controller";
             List<String> classPaths = SpringMappingUtil.classPaths(psiClass);
@@ -48,8 +61,7 @@ final class SpringEndpointScanner {
                     }
                 }
             }
-            return true;
-        });
+        }
 
         endpoints.sort(Comparator.comparing(Endpoint::type)
                 .thenComparing(Endpoint::url)
@@ -73,5 +85,11 @@ final class SpringEndpointScanner {
             return slash >= 0 ? jarPath.substring(slash + 1) : jarPath;
         }
         return path;
+    }
+
+    private static boolean isProjectSource(PsiClass psiClass, ProjectFileIndex fileIndex) {
+        if (psiClass.getContainingFile() == null) return false;
+        VirtualFile file = psiClass.getContainingFile().getVirtualFile();
+        return file != null && fileIndex.isInSourceContent(file);
     }
 }
