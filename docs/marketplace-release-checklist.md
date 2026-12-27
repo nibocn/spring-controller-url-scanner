@@ -45,7 +45,7 @@ build/distributions/
 - 在插件页面明确说明：扫描在本地 IDE 内完成，不上传源码，不收集遥测数据。
 - 确认 GitHub Actions CI（`.github/workflows/ci.yml`）在目标发布提交上全部通过。
 - 确认 `verifyPlugin` 在固定低版本 `2024.1.7` 及 JetBrains `recommended()` 高版本上均为通过状态（0 compatibility problems / 0 deprecated API usages）。
-- 首次上传建议手动完成；后续版本可以配置 `JETBRAINS_PUBLISH_TOKEN` 后使用 `./gradlew publishPlugin` 自动发布。
+- 首次上传建议手动完成；后续版本可以推送 `v<version>` 标签（例如 `v0.3.2`）触发 `.github/workflows/release.yml` 自动创建 GitHub Release 并上传插件 ZIP。若已在 GitHub Secrets 中配置 `JETBRAINS_PUBLISH_TOKEN`（及可选签名 Secrets：`CERTIFICATE_CHAIN`、`PRIVATE_KEY`、`PRIVATE_KEY_PASSWORD`），会自动执行 `./gradlew publishPlugin`；未配置时自动跳过 Marketplace 上传。
 
 ## 可选签名配置
 
