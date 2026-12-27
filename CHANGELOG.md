@@ -1,5 +1,19 @@
 # 更新日志
 
+## 0.3.2 - 2026-12-27
+
+### 中文
+
+- 移除对 `FileSaverDescriptor` 过时带扩展名构造器的直接引用，新增 `compat` 兼容适配层。
+- 在保持 IntelliJ IDEA 2024.1+ 兼容的同时，2025.1+ 及最新版本自动优先使用 `withExtensionFilter` 新 API，消除 Plugin Verifier 过时 API 告警。
+- 补充多版本严格校验门禁、GitHub Actions CI 与标签自动发布工作流。
+
+### English
+
+- Replaced direct usage of the deprecated `FileSaverDescriptor` extension constructor with a `compat` adapter layer.
+- Kept compatibility with IntelliJ IDEA 2024.1+ while automatically preferring the modern `withExtensionFilter` API on 2025.1+ and newer releases, eliminating deprecated API warnings in Plugin Verifier.
+- Added strict multi-version verification gates, GitHub Actions CI, and tag-based release automation.
+
 ## 0.3.1 - 2026-11-16
 
 ### 中文

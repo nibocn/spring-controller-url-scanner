@@ -7,7 +7,7 @@ plugins {
 }
 
 group = "me.nibo"
-version = "0.3.1"
+version = "0.3.2"
 
 repositories {
     mavenCentral()
@@ -50,16 +50,18 @@ intellijPlatform {
         """.trimIndent()
         changeNotes = """
             <p><b>English</b></p>
-            Fix duplicate Controller class scanning.
+            Fix deprecated <code>FileSaverDescriptor</code> API usage across IntelliJ IDEA versions.
             <ul>
-                <li>Prefer project source classes when the same fully qualified class is also present in a dependency JAR.</li>
-                <li>Detect newly added Controller mappings from the project source instead of stale mappings from the duplicate JAR class.</li>
+                <li>Replace direct usage of the deprecated extension constructor with a compatibility adapter layer.</li>
+                <li>Keep IntelliJ IDEA 2024.1+ compatibility while automatically preferring the modern <code>withExtensionFilter</code> API on 2025.1+ and newer releases, eliminating Plugin Verifier deprecated API warnings.</li>
+                <li>Add strict multi-version verification gates, GitHub Actions CI, and tag-based release automation.</li>
             </ul>
             <p><b>中文</b></p>
-            修复重复 Controller 类的扫描问题。
+            修复 <code>FileSaverDescriptor</code> 跨版本过时 API 告警。
             <ul>
-                <li>当工程源码与依赖 JAR 中存在相同全限定类名时，优先使用工程源码。</li>
-                <li>正确识别工程源码中新增加的接口映射，避免被 JAR 中同名旧类的映射遮蔽。</li>
+                <li>移除对过时带扩展名构造器的直接引用，新增兼容适配层统一收口。</li>
+                <li>在保持 IntelliJ IDEA 2024.1+ 兼容的同时，2025.1+ 及最新版本自动优先使用 <code>withExtensionFilter</code> 新 API，消除 Plugin Verifier 过时 API 告警。</li>
+                <li>补充多版本严格校验门禁、GitHub Actions CI 与标签自动发布工作流。</li>
             </ul>
         """.trimIndent()
 
