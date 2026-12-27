@@ -1,3 +1,6 @@
+import org.jetbrains.intellij.platform.gradle.IntelliJPlatformType
+import org.jetbrains.intellij.platform.gradle.tasks.VerifyPluginTask.FailureLevel
+
 plugins {
     id("java")
     id("org.jetbrains.intellij.platform") version "2.18.1"
@@ -80,5 +83,37 @@ intellijPlatform {
     publishing {
         token = providers.environmentVariable("JETBRAINS_PUBLISH_TOKEN")
         channels = listOf("default")
+    }
+
+    pluginVerification {
+        failureLevel = listOf(
+            FailureLevel.INVALID_PLUGIN,
+            FailureLevel.MISSING_DEPENDENCIES,
+            FailureLevel.COMPATIBILITY_PROBLEMS,
+            FailureLevel.DEPRECATED_API_USAGES,
+            FailureLevel.SCHEDULED_FOR_REMOVAL_API_USAGES,
+            FailureLevel.INTERNAL_API_USAGES,
+            FailureLevel.OVERRIDE_ONLY_API_USAGES,
+            FailureLevel.NON_EXTENDABLE_API_USAGES,
+        )
+
+        ides {
+            val localVerifierIdes = providers.gradleProperty("localVerifierIdes").orNull
+            if (localVerifierIdes != null) {
+                val versions = localVerifierIdes
+                    .split(",")
+                    .map { it.trim() }
+                    .filter { it.isNotEmpty() }
+                require(versions.isNotEmpty()) {
+                    "localVerifierIdes must specify at least one IDE version (e.g. -PlocalVerifierIdes=2024.1.7,2025.1.7.2)"
+                }
+                versions.forEach { version ->
+                    create(IntelliJPlatformType.IntellijIdeaCommunity, version)
+                }
+            } else {
+                create(IntelliJPlatformType.IntellijIdeaCommunity, "2024.1.7")
+                recommended()
+            }
+        }
     }
 }

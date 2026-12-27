@@ -14,11 +14,17 @@
 ## 构建命令
 
 ```bash
+./gradlew test
 ./gradlew verifyPluginProjectConfiguration
 ./gradlew verifyPluginStructure
+# 本地快速校验已缓存版本
+./gradlew verifyPlugin -PlocalVerifierIdes=2024.1.7,2025.1.7.2,2025.2.6.6 --offline
+# 全量校验（CI 默认执行 2024.1.7 + recommended()）
 ./gradlew verifyPlugin
 ./gradlew buildPlugin
 ```
+
+> 说明：`build.gradle.kts` 已将 `2024.1.7` 与 JetBrains `recommended()` 纳入 `pluginVerification`，并将 `DEPRECATED_API_USAGES`、`SCHEDULED_FOR_REMOVAL_API_USAGES`、`INTERNAL_API_USAGES` 等设为失败门禁。详细约定见 [compatibility-guide.md](compatibility-guide.md)。
 
 插件 ZIP 包会生成在：
 
@@ -37,6 +43,8 @@ build/distributions/
   - `docs/marketplace/screenshots/scan-results.png`
 - 插件介绍文案已准备在 `docs/marketplace-listing.md`，包含英文和中文两个版本。
 - 在插件页面明确说明：扫描在本地 IDE 内完成，不上传源码，不收集遥测数据。
+- 确认 GitHub Actions CI（`.github/workflows/ci.yml`）在目标发布提交上全部通过。
+- 确认 `verifyPlugin` 在固定低版本 `2024.1.7` 及 JetBrains `recommended()` 高版本上均为通过状态（0 compatibility problems / 0 deprecated API usages）。
 - 首次上传建议手动完成；后续版本可以配置 `JETBRAINS_PUBLISH_TOKEN` 后使用 `./gradlew publishPlugin` 自动发布。
 
 ## 可选签名配置
