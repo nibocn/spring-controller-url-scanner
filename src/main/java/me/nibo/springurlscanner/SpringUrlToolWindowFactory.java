@@ -1,6 +1,7 @@
 package me.nibo.springurlscanner;
 
 import com.intellij.openapi.application.ApplicationManager;
+import me.nibo.springurlscanner.compat.FileSaverDescriptorCompat;
 import com.intellij.openapi.fileChooser.FileChooserFactory;
 import com.intellij.openapi.fileChooser.FileSaverDescriptor;
 import com.intellij.openapi.ide.CopyPasteManager;
@@ -248,7 +249,7 @@ public class SpringUrlToolWindowFactory implements ToolWindowFactory {
                 Messages.showInfoMessage(project, "Scan endpoints before exporting.", "Spring URL Scanner");
                 return;
             }
-            FileSaverDescriptor descriptor = new FileSaverDescriptor(
+            FileSaverDescriptor descriptor = FileSaverDescriptorCompat.create(
                     "Export Spring URLs",
                     "Export all scanned Spring URL results as CSV.",
                     "csv"
